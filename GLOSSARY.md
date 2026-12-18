@@ -61,6 +61,10 @@ A GitHub pull request compared with the merge base of its base branch.
 A source read from a git repo: Branch, Local changes, Commit or Pull request. Shown with the side panel.
 _Avoid_: changes, multi file
 
+**Workspace**:
+A folder that is not in a git repo, with git repos in its subfolders. Its repo sources are read from every repo together, in one file tree with each repo as a header over its files. At first it shows Branch in every repo. Selecting a repo in the commit list shows that repo alone, and All repos shows every repo again.
+_Avoid_: multi-repo, project, monorepo
+
 **File pair**:
 Two files on disk compared directly, without a repo.
 _Avoid_: files, two files
@@ -162,11 +166,11 @@ The Diff | Walkthrough buttons at the top of the side panel. A click on the side
 _Avoid_: mode switch, segmented control
 
 **File tree**:
-The files in the current source, grouped in folders, each with its file status.
+The files in the current source, grouped in folders, each with its file status. In a workspace each repo has a bold header with the branch icon. Its files and folders are indented under it. The repo is never merged with the folders in it.
 _Avoid_: changes tree, file list
 
 **Commit list**:
-Branch at the top, with Local changes and the branch's own commits under it as its slices, to pick between. On the base branch without own commits, Local changes and the newest commits on HEAD, since Branch would be the same as Local changes.
+Branch at the top, with Local changes and the branch's own commits under it as its slices, to pick between. On the base branch without own commits, Local changes and the newest commits on HEAD, since Branch would be the same as Local changes. In a workspace, All repos at the top and one row per repo with changes. Each repo has Local changes and its own commits under its row, until its chevron closes it.
 
 **Diff header**:
 The row above the diff with the file's path and the counts of added and deleted lines at the left, and the file controls at the right.
